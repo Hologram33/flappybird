@@ -1,0 +1,203 @@
+[gd_scene load_steps=16 format=3 uid="uid://b4wrff85qfhwn"]
+
+[ext_resource type="Script" uid="uid://wjiyvh5oupq0" path="res://scripts/main_scene.gd" id="1_6wevv"]
+[ext_resource type="PackedScene" uid="uid://bsxd2rxw8jieg" path="res://scenes/bird.tscn" id="1_w2twt"]
+[ext_resource type="PackedScene" uid="uid://c711tl6msshpj" path="res://scenes/bound_box.tscn" id="2_pw63i"]
+[ext_resource type="Texture2D" uid="uid://c2b4lrot0s0h" path="res://assets/sprites/ground.png" id="4_gubc5"]
+[ext_resource type="Script" uid="uid://dxt1df8mmedal" path="res://scripts/pipe_manager.gd" id="4_pu3yx"]
+[ext_resource type="Script" uid="uid://bbyuc7g3xbjdv" path="res://scripts/ground.gd" id="5_gubc5"]
+[ext_resource type="Texture2D" uid="uid://bkbblngsnyl3j" path="res://assets/sprites/bg.png" id="6_rt2n2"]
+[ext_resource type="AudioStream" uid="uid://ciae6kdlvqexu" path="res://audios/a_jump.mp3" id="7_c16ls"]
+[ext_resource type="AudioStream" uid="uid://4241lewby8l8" path="res://audios/a_addScore.mp3" id="8_18nlu"]
+[ext_resource type="AudioStream" uid="uid://dvv4lu3tpxivx" path="res://audios/a_dead.mp3" id="9_c1pb6"]
+[ext_resource type="Script" uid="uid://bwraywtmd8o11" path="res://scripts/results_manager.gd" id="12_mngbo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ykc4"]
+font_size = 32
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_6wevv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_c1pb6"]
+resource_name = "flash"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e1cbu"]
+_data = {
+&"RESET": SubResource("Animation_6wevv"),
+&"flash": SubResource("Animation_c1pb6")
+}
+
+[node name="MainScene" type="Node2D"]
+script = ExtResource("1_6wevv")
+
+[node name="Bird" parent="." instance=ExtResource("1_w2twt")]
+z_index = 2
+position = Vector2(200, 200)
+slide_on_ceiling = false
+
+[node name="BoundBoxes" type="Node" parent="."]
+
+[node name="boundBox" parent="BoundBoxes" instance=ExtResource("2_pw63i")]
+position = Vector2(0, -10)
+
+[node name="boundBox2" parent="BoundBoxes" instance=ExtResource("2_pw63i")]
+position = Vector2(0, 921)
+
+[node name="PipeManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_pu3yx")
+
+[node name="ScoreLabel" type="Label" parent="."]
+z_index = 1
+offset_right = 640.0
+offset_bottom = 143.0
+text = "0"
+label_settings = SubResource("LabelSettings_7ykc4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 2
+position = Vector2(640, 935)
+texture = ExtResource("4_gubc5")
+script = ExtResource("5_gubc5")
+
+[node name="Bg" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 2
+position = Vector2(320, 480)
+texture = ExtResource("6_rt2n2")
+
+[node name="Audios" type="Node" parent="."]
+
+[node name="ADead" type="AudioStreamPlayer" parent="Audios"]
+stream = ExtResource("9_c1pb6")
+volume_db = -4.685
+
+[node name="AAddScore" type="AudioStreamPlayer" parent="Audios"]
+stream = ExtResource("8_18nlu")
+volume_db = -8.432
+
+[node name="AJump" type="AudioStreamPlayer" parent="Audios"]
+stream = ExtResource("7_c16ls")
+volume_db = -12.179
+
+[node name="FlashScreen" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+offset_right = 640.0
+offset_bottom = 960.0
+
+[node name="AnimationPlayer_Flash" type="AnimationPlayer" parent="FlashScreen"]
+active = false
+libraries = {
+&"": SubResource("AnimationLibrary_e1cbu")
+}
+
+[node name="results" type="Node" parent="."]
+script = ExtResource("12_mngbo")
+
+[node name="resultMenu" type="ColorRect" parent="results"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -149.5
+offset_top = -300.0
+offset_right = 149.5
+offset_bottom = -55.0
+grow_horizontal = 2
+pivot_offset = Vector2(150, 122)
+color = Color(0.400698, 0.400698, 0.400698, 1)
+
+[node name="GameOverText" type="Label" parent="results/resultMenu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -135.5
+offset_top = -80.0
+offset_right = 135.5
+offset_bottom = -11.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 55
+text = "Game Over"
+
+[node name="VBoxContainer_result_cointainer" type="VBoxContainer" parent="results/resultMenu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.5
+offset_right = 144.5
+offset_bottom = 234.0
+grow_horizontal = 2
+pivot_offset = Vector2(144, 0)
+
+[node name="result_scoreText" type="Label" parent="results/resultMenu/VBoxContainer_result_cointainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "SCORE"
+horizontal_alignment = 2
+
+[node name="result_score" type="Label" parent="results/resultMenu/VBoxContainer_result_cointainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "#S"
+horizontal_alignment = 2
+
+[node name="result_bestScoreText" type="Label" parent="results/resultMenu/VBoxContainer_result_cointainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BEST"
+horizontal_alignment = 2
+
+[node name="result_bestScore" type="Label" parent="results/resultMenu/VBoxContainer_result_cointainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "#B"
+horizontal_alignment = 2
+
+[node name="HBoxContainer_result_container_buttons" type="HBoxContainer" parent="results/resultMenu/VBoxContainer_result_cointainer"]
+layout_mode = 2
+
+[node name="restart_button" type="Button" parent="results/resultMenu/VBoxContainer_result_cointainer/HBoxContainer_result_container_buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Restart"
+
+[node name="back_to_main_menu_button" type="Button" parent="results/resultMenu/VBoxContainer_result_cointainer/HBoxContainer_result_container_buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Main Menu"
+
+[node name="saveLoadFile" type="Node" parent="."]
+
+[connection signal="pressed" from="results/resultMenu/VBoxContainer_result_cointainer/HBoxContainer_result_container_buttons/restart_button" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="results/resultMenu/VBoxContainer_result_cointainer/HBoxContainer_result_container_buttons/back_to_main_menu_button" to="." method="_on_back_to_main_menu_button_pressed"]

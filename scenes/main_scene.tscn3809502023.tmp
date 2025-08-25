@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://b4wrff85qfhwn"]
+
+[ext_resource type="PackedScene" uid="uid://bsxd2rxw8jieg" path="res://scenes/bird.tscn" id="1_w2twt"]
+[ext_resource type="PackedScene" uid="uid://c711tl6msshpj" path="res://scenes/bound_box.tscn" id="2_pw63i"]
+[ext_resource type="Texture2D" uid="uid://c2b4lrot0s0h" path="res://assets/sprites/ground.png" id="4_gubc5"]
+[ext_resource type="Script" uid="uid://dxt1df8mmedal" path="res://scripts/pipe_manager.gd" id="4_pu3yx"]
+[ext_resource type="Script" uid="uid://bbyuc7g3xbjdv" path="res://scenes/ground.gd" id="5_gubc5"]
+[ext_resource type="Texture2D" uid="uid://bkbblngsnyl3j" path="res://assets/sprites/bg.png" id="6_rt2n2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ykc4"]
+font_size = 32
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MainScene" type="Node2D"]
+
+[node name="Bird" parent="." instance=ExtResource("1_w2twt")]
+z_index = 1
+position = Vector2(200, 200)
+
+[node name="BoundBoxes" type="Node" parent="."]
+
+[node name="boundBox" parent="BoundBoxes" instance=ExtResource("2_pw63i")]
+position = Vector2(0, -10)
+
+[node name="boundBox2" parent="BoundBoxes" instance=ExtResource("2_pw63i")]
+position = Vector2(0, 921)
+
+[node name="PipeManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_pu3yx")
+
+[node name="ScoreLabel" type="Label" parent="."]
+z_index = 1
+offset_right = 640.0
+offset_bottom = 143.0
+text = "0"
+label_settings = SubResource("LabelSettings_7ykc4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 2
+position = Vector2(640, 935)
+texture = ExtResource("4_gubc5")
+script = ExtResource("5_gubc5")
+
+[node name="Bg" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 2
+position = Vector2(320, 480)
+texture = ExtResource("6_rt2n2")

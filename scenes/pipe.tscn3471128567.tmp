@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://51255s7mhpqg"]
+
+[ext_resource type="Script" uid="uid://ciqhtxo1e5ur0" path="res://scripts/coin.gd" id="1_8x3ej"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arpqm"]
+size = Vector2(64, 852.5)
+
+[sub_resource type="Gradient" id="Gradient_832ky"]
+offsets = PackedFloat32Array(0, 0.0194805)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 0.313726, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8x3ej"]
+gradient = SubResource("Gradient_832ky")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.0275229, 0.96789)
+
+[sub_resource type="Gradient" id="Gradient_8x3ej"]
+offsets = PackedFloat32Array(0, 0.00649351)
+colors = PackedColorArray(0, 0, 0, 1, 0.373743, 0.504105, 0.851297, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_arpqm"]
+gradient = SubResource("Gradient_8x3ej")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_832ky"]
+size = Vector2(32, 32)
+
+[node name="Pipe" type="CharacterBody2D"]
+
+[node name="CollisionShape2D_up" type="CollisionShape2D" parent="."]
+position = Vector2(0, -505.5)
+shape = SubResource("RectangleShape2D_arpqm")
+
+[node name="Sprite2D_up" type="Sprite2D" parent="."]
+position = Vector2(5.96046e-08, -533)
+scale = Vector2(1, 14.1875)
+texture = SubResource("GradientTexture2D_8x3ej")
+
+[node name="CollisionShape2D_down" type="CollisionShape2D" parent="."]
+position = Vector2(0, 509.25)
+shape = SubResource("RectangleShape2D_arpqm")
+
+[node name="Sprite2D_up2" type="Sprite2D" parent="."]
+position = Vector2(0, 509)
+scale = Vector2(1, 13.3438)
+texture = SubResource("GradientTexture2D_8x3ej")
+
+[node name="Coin" type="Area2D" parent="."]
+script = ExtResource("1_8x3ej")
+
+[node name="Sprite2D_Coin" type="Sprite2D" parent="Coin"]
+z_index = -1
+scale = Vector2(0.5, 0.5)
+texture = SubResource("GradientTexture2D_arpqm")
+
+[node name="CollisionShape2D_coin" type="CollisionShape2D" parent="Coin"]
+shape = SubResource("RectangleShape2D_832ky")
+
+[connection signal="body_entered" from="Coin" to="Coin" method="_on_body_entered"]

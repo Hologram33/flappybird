@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://b4wrff85qfhwn"]
+
+[ext_resource type="PackedScene" uid="uid://bsxd2rxw8jieg" path="res://scenes/bird.tscn" id="1_w2twt"]
+[ext_resource type="PackedScene" uid="uid://c711tl6msshpj" path="res://scenes/bound_box.tscn" id="2_pw63i"]
+[ext_resource type="Script" uid="uid://dxt1df8mmedal" path="res://scenes/pipe_manager.gd" id="4_pu3yx"]
+
+[node name="MainScene" type="Node2D"]
+
+[node name="Bird" parent="." instance=ExtResource("1_w2twt")]
+position = Vector2(200, 200)
+
+[node name="BoundBoxes" type="Node" parent="."]
+
+[node name="boundBox" parent="BoundBoxes" instance=ExtResource("2_pw63i")]
+position = Vector2(0, -10)
+
+[node name="boundBox2" parent="BoundBoxes" instance=ExtResource("2_pw63i")]
+position = Vector2(0, 970)
+
+[node name="PipeManager" type="Node2D" parent="."]
+script = ExtResource("4_pu3yx")

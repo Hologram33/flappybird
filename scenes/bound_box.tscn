@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://c711tl6msshpj"]
+
+[sub_resource type="GDScript" id="GDScript_a66ri"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a66ri"]
+size = Vector2(640, 20)
+
+[node name="boundBox" type="StaticBody2D"]
+script = SubResource("GDScript_a66ri")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(320, 0)
+shape = SubResource("RectangleShape2D_a66ri")
